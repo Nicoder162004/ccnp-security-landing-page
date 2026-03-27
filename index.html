@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Engineering 2026 Roadmap</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+      .shadow-soft {
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.08);
+      }
+      .glass {
+        backdrop-filter: blur(14px);
+        background: rgba(255, 255, 255, 0.8);
+      }
+      /* Scroll scale animation */
+      .video-wrapper {
+        transform: scale(0.7);
+        transition: transform 0.25s ease-out;
+        will-change: transform;
+      }
+
+      /* Floating animation */
+      .float {
+        animation: float 4s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      /* Timeline base */
+      .timeline {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        /* background: rgba(99, 102, 241, 0.2); */
+      }
+
+      .progress-line {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 0%;
+        background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+        border-radius: 10px;
+        transition: height 0.4s ease;
+        box-shadow: 0 0 10px rgba(177, 28, 207, 0.6);
+      }
+
+      /* Card */
+      .card {
+        background: rgba(255, 255, 255, 0.75);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        transition: all 0.4s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-10px) scale(1.03);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Step circle */
+      .circle {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        position: absolute;
+        z-index: 20;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 0 0 6px #f1f5f9;
+      }
+
+      /* Animation */
+      .fade {
+        opacity: 0;
+        transform: translateY(60px);
+        transition: all 0.8s ease;
+      }
+
+      .fade.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Active */
+      .active {
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.4);
+        border: 1px solid #6366f1;
+      }
+
+      /* Mobile fix */
+      @media (max-width: 768px) {
+        .timeline,
+        .progress-line {
+          left: 25px;
+        }
+
+        .circle {
+          left: 25px;
+          transform: translateX(0);
+        }
+      }
+      .text-gradient {
+        background: linear-gradient(90deg, #2563eb, #7c3aed, #db2777);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 200% auto;
+        animation: moveGradient 4s linear infinite;
+      }
+
+      @keyframes moveGradient {
+        to {
+          background-position: 200% center;
+        }
+      }
+
+      /* Timeline Connector Logic */
+      @media (min-width: 1024px) {
+        .roadmap-container::before {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 5%;
+          right: 5%;
+          height: 4px;
+          background: linear-gradient(
+            90deg,
+            #e2e8f0 0%,
+            #3b82f6 50%,
+            #e2e8f0 100%
+          );
+          z-index: 0;
+          border-radius: 20px;
+        }
+      }
+
+      .step-number {
+        text-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+      }
+
+      .custom-shadow {
+        box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+      }
+
+      .faq-card {
+        transition: all 0.35s ease;
+      }
+
+      .faq-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 15px 30px rgba(124, 58, 237, 0.12);
+      }
+
+      .faq-border {
+        position: relative;
+      }
+
+      .faq-border::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 1.5rem;
+        padding: 1px;
+        background: linear-gradient(135deg, #7c3aed, #a855f7, #c084fc);
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0;
+        transition: 0.3s;
+      }
+
+      .faq-card:hover::before {
+        opacity: 1;
+      }
+
+      .faq-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+
+      .faq-card.active .faq-content {
+        max-height: 180px;
+        margin-top: 10px;
+      }
+
+      .icon-rotate {
+        transition: transform 0.3s ease;
+      }
+
+      .faq-card.active .icon-rotate {
+        transform: rotate(45deg);
+      }
+    </style>
+  </head>
+
+  <body
+    class="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 text-gray-800 overflow-x-hidden"
+  >
+    <!-- Navbar -->
+    <header
+      class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur border-b border-gray-200"
+    >
+      <div
+        class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between"
+      >
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2">
+          <img src="Logo.png" alt="Logo" class="h-12 w-auto object-contain" />
+        </a>
+
+        <!-- Desktop Menu -->
+        <nav
+          class="hidden md:flex items-center gap-8 font-medium text-gray-700"
+        >
+          <a href="#" class="hover:text-purple-600 transition">Home</a>
+          <a href="#" class="hover:text-purple-600 transition">About</a>
+          <a href="#" class="hover:text-purple-600 transition">Roadmap</a>
+          <a href="#" class="hover:text-purple-600 transition">Success</a>
+          <a href="#" class="hover:text-purple-600 transition">FAQ</a>
+          <button
+            class="ml-4 bg-purple-600 hover:bg-purple-700 hover:scale-105 hover:shadow-lg text-white px-5 py-2 rounded-xl shadow-soft transition-all duration-300"
+          >
+            Register
+          </button>
+        </nav>
+
+        <!-- Mobile Button -->
+        <button id="menuBtn" class="md:hidden text-3xl z-50 p-2">
+          <span id="menuIcon">☰</span>
+        </button>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div
+        id="mobileMenu"
+        class="hidden md:hidden bg-white w-full px-6 pb-4 shadow-lg"
+      >
+        <div class="flex flex-col gap-4 font-medium text-gray-700">
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <a href="#">Roadmap</a>
+          <a href="#">Success</a>
+          <a href="#">FAQ</a>
+          <button
+            class="bg-purple-600 text-white px-5 py-2 rounded-xl w-full hover:bg-purple-700 hover:scale-105 hover:shadow-lg transition-all duration-300"
+          >
+            Register
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section
+      class="min-h-screen pt-28 pb-12 px-6 flex items-center justify-center"
+    >
+      <div class="max-w-6xl w-full grid lg:grid-cols-2 gap-12 items-center">
+        <!-- LEFT (NOW CONTENT) -->
+        <div class="lg:order-1">
+          <div
+            class="rounded-3xl border border-gray-200 bg-white p-8 md:p-12 shadow-sm hover:shadow-xl transition-all duration-500"
+          >
+            <span
+              class="inline-block mb-5 px-4 py-1 text-sm bg-purple-100 text-purple-700 rounded-full font-medium"
+            >
+              🔐 Upgrade to Expert-Level Networking
+            </span>
+
+            <h1
+              class="text-3xl md:text-4xl font-extrabold leading-tight mb-6 text-gray-900"
+            >
+              Upgrade to Expert-Level Networking with
+              <span class="block text-purple-600 mt-2">
+                CCNP Security in 2026
+              </span>
+            </h1>
+
+            <p class="text-gray-600 text-lg mb-6 leading-relaxed">
+              Master network security, VPNs, firewalls, and more with hands-on
+              training designed for real-world scenarios.
+            </p>
+
+            <div
+              class="flex flex-wrap items-center gap-x-4 gap-y-2 mb-8 text-sm text-gray-700"
+            >
+              <!-- Rating -->
+              <div class="flex items-center gap-2">
+                <span class="text-yellow-500 text-lg">⭐</span>
+                <span class="font-semibold text-purple-600">4.8</span>
+                <span>(5K+ ratings)</span>
+              </div>
+
+              <!-- Students -->
+              <div class="flex items-center gap-2">
+                <span class="text-purple-500 text-lg">👥</span>
+                <span class="font-semibold text-purple-600">20,000+</span>
+                <span>Students</span>
+              </div>
+            </div>
+
+            <div class="mb-8">
+              <h2 class="text-xl font-semibold mb-4 text-gray-900">
+                What You’ll Learn
+              </h2>
+
+              <div class="grid sm:grid-cols-2 gap-4 text-gray-700 text-sm">
+                <div class="flex gap-2">
+                  <span class="text-purple-500">✔</span> Firewall Technologies
+                </div>
+                <div class="flex gap-2">
+                  <span class="text-purple-500">✔</span> VPN Technologies
+                </div>
+                <div class="flex gap-2">
+                  <span class="text-purple-500">✔</span> Cisco ISE
+                </div>
+                <div class="flex gap-2">
+                  <span class="text-purple-500">✔</span> Security Tools
+                </div>
+                <div class="flex gap-2 sm:col-span-2">
+                  <span class="text-purple-500">✔</span> CCNP SCOR +
+                  Concentration
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button
+                class="bg-purple-600 hover:bg-purple-700 hover:scale-105 text-white px-6 py-3 rounded-xl transition"
+              >
+                Enroll Now
+              </button>
+
+              <button
+                class="border border-gray-300 px-6 py-3 rounded-xl hover:bg-gray-100 transition"
+              >
+                View Curriculum
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT (NOW FORM) -->
+        <div class="lg:order-2">
+          <div
+            class="bg-white shadow-xl rounded-3xl border border-gray-100 p-6 md:p-8 max-w-md mx-auto"
+          >
+            <h1 class="text-2xl font-extrabold text-gray-900 text-center mb-4">
+              Book Your
+              <span class="text-purple-600">Free Live Webinar</span>
+            </h1>
+
+            <p class="text-gray-500 text-center mb-6 text-sm">
+              Learn from real engineers with hands-on labs.
+            </p>
+
+            <div class="bg-gray-50 rounded-2xl p-4 border shadow-inner">
+              <div id="hubspot-form"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUBSPOT SCRIPT (ONLY ONCE) -->
+    <script src="//js.hsforms.net/forms/embed/v2.js"></script>
+    <script>
+      hbspt.forms.create({
+        portalId: "7074074",
+        formId: "299936b2-d85d-4731-8bb1-e546bd6dd081",
+        region: "na1",
+        target: "#hubspot-form",
+      });
+    </script>
+
+    <!-- Video Section -->
+
+    <section
+      id="video-section"
+      class="min-h-[150vh] flex flex-col gap-1 items-center"
+    >
+      <!-- Heading -->
+      <h1
+        class="text-3xl md:text-4xl font-extrabold text-center max-w-5xl leading-tight"
+      >
+        Become a <span class="text-purple-600">Network Engineer</span> Ready for
+        2026 with
+        <span class="bg-purple-600 text-transparent bg-clip-text">
+          24/7 Lab Access
+        </span>
+        & Training by Real Engineers
+      </h1>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-5 mt-5 w-full max-w-6xl">
+        <!-- 1 -->
+        <div
+          class="group bg-white/70 backdrop-blur-xl border rounded-2xl p-6 text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300"
+        >
+          <h2 class="text-3xl font-bold text-purple-600">
+            <span class="counter" data-target="20000">0</span
+            ><span class="suffix">+</span>
+          </h2>
+          <p class="text-gray-600 mt-2">Students Trained</p>
+        </div>
+
+        <!-- 2 -->
+        <div
+          class="group bg-white/70 backdrop-blur-xl border rounded-2xl p-6 text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300"
+        >
+          <h2 class="text-3xl font-bold text-purple-600">
+            <span class="counter" data-target="99">0</span
+            ><span class="suffix">%</span>
+          </h2>
+          <p class="text-gray-600 mt-2">Success Rate</p>
+        </div>
+
+        <!-- 3 -->
+        <div
+          class="group bg-white/70 backdrop-blur-xl border rounded-2xl p-6 text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300"
+        >
+          <h2 class="text-3xl font-bold text-purple-600">
+            <span class="counter" data-target="3">0</span
+            ><span class="suffix">x</span>
+          </h2>
+          <p class="text-gray-600 mt-2">Career Growth</p>
+        </div>
+
+        <!-- 4 -->
+        <div
+          class="group bg-white/70 backdrop-blur-xl border rounded-2xl p-6 text-center shadow-md hover:shadow-2xl hover:-translate-y-2 transition duration-300"
+        >
+          <h2 class="text-3xl font-bold text-purple-600">
+            <span class="counter" data-target="50">0</span
+            ><span class="suffix">+</span>
+          </h2>
+          <p class="text-gray-600 mt-2">Industry Engineers</p>
+        </div>
+      </div>
+
+      <!-- VIDEO (FIXED STRUCTURE) -->
+      <div class="float w-full max-w-5xl mt-5">
+        <!-- Scale layer -->
+        <div
+          id="videoBox"
+          class="video-wrapper rounded-3xl overflow-hidden shadow-[0_30px_100px_rgba(0,0,0,0.2)]"
+        >
+          <div class="relative w-full" style="padding-top: 56.25%">
+            <iframe
+              class="absolute top-0 left-0 w-full h-full rounded-3xl"
+              src="https://www.youtube.com/embed/qIascP6CWS8"
+              frameborder="0"
+              allowfullscreen
+            >
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Alumni Section -->
+
+    <section class="py-10 overflow-hidden">
+      <!-- Heading -->
+      <div class="text-center mb-16 px-4">
+        <h2 class="text-3xl md:text-5xl font-extrabold text-gray-900">
+          Our <span class="text-purple-600">Alumni</span> at Top Companies 🚀
+        </h2>
+        <p class="text-gray-600 mt-4 text-lg max-w-2xl mx-auto">
+          Real students. Real placements. Real success stories.
+        </p>
+      </div>
+
+      <!-- Card-Section -->
+      <div class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <!-- CARD -->
+        <div class="group relative">
+          <div
+            class="relative bg-white/70 backdrop-blur-xl border border-gray-200 rounded-3xl p-6 text-center shadow-md transition duration-500 hover:shadow-2xl hover:-translate-y-3"
+          >
+            <!-- Gradient Glow -->
+            <div
+              class="absolute inset-0 rounded-3xl bg-gradient-to-r from-purple-200/30 to-pink-200/30 opacity-0 group-hover:opacity-100 transition duration-500"
+            ></div>
+
+            <!-- Image -->
+            <div class="relative">
+              <img
+                src="https://framerusercontent.com/images/OWVVjhXfP9kZ2n5q3xUy9eSThA.jpg"
+                class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-white shadow-md transition duration-500 group-hover:scale-110"
+              />
+            </div>
+
+            <!-- Content -->
+            <h3 class="font-bold text-lg text-gray-900">Sourabh</h3>
+            <p class="text-gray-500 text-sm mb-4">Network Support Engineer</p>
+
+            <!-- Company -->
+            <div
+              class="bg-gray-50 rounded-xl py-2 px-4 inline-block group-hover:bg-white transition"
+            >
+              <img
+                src="https://framerusercontent.com/images/R30u1j46kFAd9NKKUMm6f0A8po.png"
+                class="h-5 mx-auto"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="group relative">
+          <div
+            class="relative bg-white/70 backdrop-blur-xl border border-gray-200 rounded-3xl p-6 text-center shadow-md transition duration-500 hover:shadow-2xl hover:-translate-y-3"
+          >
+            <div
+              class="absolute inset-0 rounded-3xl bg-gradient-to-r from-purple-200/30 to-pink-200/30 opacity-0 group-hover:opacity-100 transition"
+            ></div>
+
+            <img
+              src="https://framerusercontent.com/images/nfOr6FSSri4aJc3HmmeiTqtE0nU.jpg"
+              class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-white shadow-md group-hover:scale-110 transition"
+            />
+
+            <h3 class="font-bold text-lg">Hemant Kumar</h3>
+            <p class="text-gray-500 text-sm mb-4">Associate Engineer</p>
+
+            <div class="bg-gray-50 rounded-xl py-2 px-4 inline-block">
+              <img
+                src="https://framerusercontent.com/images/E64TA2hmtf2tdbbJZJpNClYivUE.png"
+                class="h-6 mx-auto"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="group relative">
+          <div
+            class="relative bg-white/70 backdrop-blur-xl border border-gray-200 rounded-3xl p-6 text-center shadow-md transition duration-500 hover:shadow-2xl hover:-translate-y-3"
+          >
+            <div
+              class="absolute inset-0 rounded-3xl bg-gradient-to-r from-purple-200/30 to-pink-200/30 opacity-0 group-hover:opacity-100 transition"
+            ></div>
+
+            <img
+              src="https://framerusercontent.com/images/hlnhvqXuoxN94vwOklULzX1ryw.jpg"
+              class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-white shadow-md group-hover:scale-110 transition"
+            />
+
+            <h3 class="font-bold text-lg">Sai Kumar Naik</h3>
+            <p class="text-gray-500 text-sm mb-4">Senior Service Engineer</p>
+
+            <div class="bg-gray-50 rounded-xl py-2 px-4 inline-block">
+              <img
+                src="https://framerusercontent.com/images/DjRKOVxSd1yyzS06gfAp0erFLuc.png"
+                class="h-5 mx-auto"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD -->
+        <div class="group relative">
+          <div
+            class="relative bg-white/70 backdrop-blur-xl border border-gray-200 rounded-3xl p-6 text-center shadow-md transition duration-500 hover:shadow-2xl hover:-translate-y-3"
+          >
+            <div
+              class="absolute inset-0 rounded-3xl bg-gradient-to-r from-purple-200/30 to-pink-200/30 opacity-0 group-hover:opacity-100 transition"
+            ></div>
+
+            <img
+              src="https://framerusercontent.com/images/tzRG7z9HX2tJMRHYpcoXWV1dyRs.jpg"
+              class="w-24 h-24 rounded-full mx-auto mb-4 object-cover border-4 border-white shadow-md group-hover:scale-110 transition"
+            />
+
+            <h3 class="font-bold text-lg">Subhajit Mukherjee</h3>
+            <p class="text-gray-500 text-sm mb-4">Senior Service Engineer</p>
+
+            <div class="bg-gray-50 rounded-xl py-2 px-4 inline-block">
+              <img
+                src="https://framerusercontent.com/images/E64TA2hmtf2tdbbJZJpNClYivUE.png"
+                class="h-6 mx-auto"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Us Section -->
+
+    <section class="py-10 px-6 lg:px-20">
+      <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+        <!-- LEFT IMAGE GRID -->
+        <div class="order-1 lg:order-2">
+          <div class="p-4 border-2 border-dashed border-purple-300 rounded-3xl">
+            <div class="rounded-2xl overflow-hidden">
+              <img
+                src="https://cdn.ln-cdn.com/c/recDgas1NNjBYvb7W/images/88595445.png"
+                alt="Network Engineering Overview"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT CONTENT -->
+        <div class="order-2 lg:order-1">
+          <h2 class="text-3xl lg:text-4xl font-bold text-gray-800 mb-6">
+            Benefits From Our Online Learning
+          </h2>
+
+          <div class="space-y-6">
+            <!-- ITEM -->
+            <div class="flex items-start gap-4">
+              <div class="bg-purple-100 p-3 rounded-full text-xl">🎓</div>
+              <div>
+                <h4 class="font-semibold text-lg">Experienced Trainers</h4>
+                <p class="text-gray-500 text-sm">
+                  Learn from certified industry professionals with real-world
+                  experience who guide you with practical insights and best
+                  practices.
+                </p>
+              </div>
+            </div>
+
+            <!-- ITEM -->
+            <div class="flex items-start gap-4">
+              <div class="bg-pink-100 p-3 rounded-full text-xl">📚</div>
+              <div>
+                <h4 class="font-semibold text-lg">Hands on Lab</h4>
+                <p class="text-gray-500 text-sm">
+                  Get practical exposure through real-time labs and projects
+                  that help you build strong technical and problem-solving
+                  skills.
+                </p>
+              </div>
+            </div>
+
+            <!-- ITEM -->
+            <div class="flex items-start gap-4">
+              <div class="bg-purple-100 p-3 rounded-full text-xl">👨‍🏫</div>
+              <div>
+                <h4 class="font-semibold text-lg">Flexible Batches</h4>
+                <p class="text-gray-500 text-sm">
+                  Choose from multiple batch timings that fit your schedule,
+                  making it easy to balance learning with your daily routine.
+                </p>
+              </div>
+            </div>
+
+            <!-- ITEM -->
+            <div class="flex items-start gap-4">
+              <div class="bg-pink-100 p-3 rounded-full text-xl">▶️</div>
+              <div>
+                <h4 class="font-semibold text-lg">Cutting-Edge Curriculum</h4>
+                <p class="text-gray-500 text-sm">
+                  Stay ahead with an updated curriculum designed according to
+                  current industry trends and job requirements.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roadmap-Section -->
+
+    <section class="py-2 px-6 relative">
+      <!-- Heading -->
+      <section class="relative py-2 overflow-hidden">
+        <div
+          class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10"
+        >
+          <div
+            class="absolute top-0 left-1/4 w-96 h-96 mix-blend-multiply filter opacity-30 animate-pulse"
+          ></div>
+          <div
+            class="absolute bottom-0 right-1/4 w-96 h-96 mix-blend-multiply filter opacity-30 animate-pulse"
+            style="animation-delay: 2s"
+          ></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-2" data-aos="fade-up">
+            <span
+              class="inline-block px-4 py-1.5 mb-4 text-xs font-bold tracking-widest text-blue-600 uppercase bg-blue-50 rounded-full"
+            >
+              Success Path
+            </span>
+            <h2 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">
+              Network Engineering
+              <span class="text-gradient">Roadmap 2026</span>
+            </h2>
+            <p class="text-lg text-slate-600 max-w-2xl mb-10 mx-auto">
+              From Beginner to Job-Ready Network Engineer with our
+              industry-vetted, structured learning path.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- roadmap-progress-bar -->
+
+      <div class="relative max-w-6xl mx-auto">
+        <!-- Timeline -->
+        <div class="timeline"></div>
+        <div class="progress-line" id="progress"></div>
+
+        <div class="space-y-28">
+          <!-- Step -->
+          <div class="step fade relative flex items-center">
+            <div class="circle top-0">1</div>
+
+            <div class="w-full md:w-1/2 pr-10 md:pr-16">
+              <div class="card p-8 ml-12 md:ml-0">
+                <h3 class="text-xl font-semibold mb-2">
+                  Fundamentals of Networking
+                </h3>
+                <p class="text-gray-600">
+                  OSI, TCP/IP, subnetting, IP addressing fundamentals.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step fade relative flex items-center justify-end">
+            <div class="circle top-0">2</div>
+
+            <div class="w-full md:w-1/2 pl-10 md:pl-16">
+              <div class="card p-8 mr-0 md:mr-12">
+                <h3 class="text-xl font-semibold mb-2">
+                  Switching & Routing Basics
+                </h3>
+                <p class="text-gray-600">
+                  VLANs, routing protocols & communication.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step fade relative flex items-center">
+            <div class="circle top-0">3</div>
+
+            <div class="w-full md:w-1/2 pr-10 md:pr-16">
+              <div class="card p-8 ml-12 md:ml-0">
+                <h3 class="text-xl font-semibold mb-2">
+                  Network Security & Firewalls
+                </h3>
+                <p class="text-gray-600">
+                  VPNs, firewall configs & network protection.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step fade relative flex items-center justify-end">
+            <div class="circle top-0">4</div>
+
+            <div class="w-full md:w-1/2 pl-10 md:pl-16">
+              <div class="card p-8 mr-0 md:mr-12">
+                <h3 class="text-xl font-semibold mb-2">
+                  Wireless & Advanced Networking
+                </h3>
+                <p class="text-gray-600">
+                  Wireless tech & enterprise networking.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step fade relative flex items-center">
+            <div class="circle top-0">5</div>
+
+            <div class="w-full md:w-1/2 pr-10 md:pr-16">
+              <div class="card p-8 ml-12 md:ml-0">
+                <h3 class="text-xl font-semibold mb-2">
+                  Real-world Labs & Projects
+                </h3>
+                <p class="text-gray-600">
+                  Hands-on labs & industry-level practice.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="step fade relative flex items-center justify-end">
+            <div class="circle top-0">6</div>
+
+            <div class="w-full md:w-1/2 pl-10 md:pl-16">
+              <div class="card p-8 mr-0 md:mr-12">
+                <h3 class="text-xl font-semibold mb-2">
+                  Interview Prep & Placement
+                </h3>
+                <p class="text-gray-600">
+                  Mock interviews & placement support.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="mt-10 text-center" data-aos="zoom-in">
+        <p class="text-slate-500 mb-6">Ready to start your journey?</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a
+            href="#"
+            class="px-8 py-4 bg-purple-600 text-white rounded-full font-bold shadow-xl hover:bg-white transition-all transform hover:-translate-y-1 hover:text-purple-600"
+          >
+            Download Detailed PDF
+          </a>
+          <a
+            href="#"
+            class="px-8 py-4 bg-white border border-slate-200 text-slate-700 rounded-full font-bold hover:bg-slate-50 transition-all transform hover:-translate-y-1"
+          >
+            Talk to an Advisor
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial Section -->
+
+    <section class="py-5 md:py-6">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- HEADER -->
+        <div class="text-center mb-5 md:mb-5">
+          <h2
+            class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight"
+          >
+            <span class="text-purple-600">Success</span>Stories That <span class="text-purple-600">Inspire</span> 🚀
+          </h2>
+          <p class="text-gray-600 mt-3 text-base sm:text-lg max-w-2xl mx-auto">
+            Real transformations from Network Kings alumni — see how careers
+            changed.
+          </p>
+        </div>
+
+        <!-- GRID -->
+        <div
+          class="grid gap-6 sm:gap-8 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          <!-- REUSABLE CARD -->
+          <!-- CARD 1 -->
+          <div
+            class="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-500 border border-gray-100"
+          >
+            <div class="relative w-full aspect-video">
+              <iframe
+                class="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/1CX_AwmZjPE"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-4 sm:p-5">
+              <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                Kelvin
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                Placed Network Engineer
+              </p>
+            </div>
+          </div>
+
+          <!-- CARD 2 -->
+          <div
+            class="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-500 border border-gray-100"
+          >
+            <div class="relative w-full aspect-video">
+              <iframe
+                class="absolute inset-0 w-full h-full"
+                src="https://www.youtube-nocookie.com/embed/HruIZoWwPLQ"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-4 sm:p-5">
+              <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                George
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                Career Transition Story
+              </p>
+            </div>
+          </div>
+
+          <!-- CARD 3 -->
+          <div
+            class="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-500 border border-gray-100"
+          >
+            <div class="relative w-full aspect-video">
+              <iframe
+                class="absolute inset-0 w-full h-full"
+                src="https://www.youtube-nocookie.com/embed/RtChKSpbVNI"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-4 sm:p-5">
+              <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                Md Rana
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                Success Journey
+              </p>
+            </div>
+          </div>
+
+          <!-- CARD 4 -->
+          <div
+            class="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-500 border border-gray-100"
+          >
+            <div class="relative w-full aspect-video">
+              <iframe
+                class="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/g9sM9Nj2Lfg"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-4 sm:p-5">
+              <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                All Reviews
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                Watch all student experiences
+              </p>
+            </div>
+          </div>
+
+          <!-- CARD 5 -->
+          <div
+            class="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-500 border border-gray-100"
+          >
+            <div class="relative w-full aspect-video">
+              <iframe
+                class="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/-5ZHLnr82w4"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-4 sm:p-5">
+              <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                Live Access Pass
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                Student Review
+              </p>
+            </div>
+          </div>
+
+          <!-- CARD 6 -->
+          <div
+            class="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition duration-500 border border-gray-100"
+          >
+            <div class="relative w-full aspect-video">
+              <iframe
+                class="absolute inset-0 w-full h-full"
+                src="https://www.youtube.com/embed/m6pIB4Gp5qw"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="p-4 sm:p-5">
+              <h3 class="text-base sm:text-lg font-semibold text-gray-900">
+                Jitisha Patel
+              </h3>
+              <p class="text-xs sm:text-sm text-gray-500 mt-1">
+                Placement Success
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="text-center mt-5 md:mt-10">
+          <button
+            class="w-full sm:w-auto bg-purple-600 hover:bg-purple-700 text-white px-6 sm:px-8 py-3 rounded-full shadow-md transition"
+          >
+            🚀 You Could Be Next — Start Your Journey
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+
+    <section class="max-w-6xl mx-auto py-5">
+      <!-- HEADER -->
+      <div class="text-center mb-5">
+        <h2 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-3">
+          Frequently <span class="text-purple-600">Asked</span> Questions
+        </h2>
+        <p class="text-gray-500 text-base max-w-xl mx-auto">
+          Everything you need to know about our CCNP Security program
+        </p>
+      </div>
+
+      <!-- GRID (reduced gap) -->
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- 1 -->
+        <div
+          class="faq-card faq-border bg-white/70 backdrop-blur-xl border border-gray-200 rounded-2xl p-5 cursor-pointer"
+        >
+          <div class="flex justify-between items-start">
+            <h3 class="font-semibold text-base text-gray-800">
+              Who is this course for?
+            </h3>
+            <div class="icon-rotate text-purple-600 text-xl">+</div>
+          </div>
+          <div class="faq-content text-gray-600 text-sm">
+            Ideal for network engineers, SOC analysts, and IT professionals who
+            want to specialize in Cisco security technologies.
+          </div>
+        </div>
+
+        <!-- 2 -->
+        <div
+          class="faq-card faq-border bg-white/70 backdrop-blur-xl border border-gray-200 rounded-2xl p-5 cursor-pointer"
+        >
+          <div class="flex justify-between items-start">
+            <h3 class="font-semibold text-base text-gray-800">
+              What technologies will I learn?
+            </h3>
+            <div class="icon-rotate text-purple-600 text-xl">+</div>
+          </div>
+          <div class="faq-content text-gray-600 text-sm">
+            Firewalls, VPN, Cisco ISE, Secure Firewall (FTD), Email Security,
+            Web Security, and SCOR concepts.
+          </div>
+        </div>
+
+        <!-- 3 -->
+        <div
+          class="faq-card faq-border bg-white/70 backdrop-blur-xl border border-gray-200 rounded-2xl p-5 cursor-pointer"
+        >
+          <div class="flex justify-between items-start">
+            <h3 class="font-semibold text-base text-gray-800">
+              Are there hands-on labs?
+            </h3>
+            <div class="icon-rotate text-purple-600 text-xl">+</div>
+          </div>
+          <div class="faq-content text-gray-600 text-sm">
+            Yes, you'll work on real-world labs including Firepower, ASA, VPN
+            setups, and threat detection tools.
+          </div>
+        </div>
+
+        <!-- 4 -->
+        <div
+          class="faq-card faq-border bg-white/70 backdrop-blur-xl border border-gray-200 rounded-2xl p-5 cursor-pointer"
+        >
+          <div class="flex justify-between items-start">
+            <h3 class="font-semibold text-base text-gray-800">
+              Is it certification aligned?
+            </h3>
+            <div class="icon-rotate text-purple-600 text-xl">+</div>
+          </div>
+          <div class="faq-content text-gray-600 text-sm">
+            Yes, it prepares you for SCOR 350-701 and other CCNP Security
+            concentration exams.
+          </div>
+        </div>
+
+        <!-- 5 (REPLACED) -->
+        <div
+          class="faq-card faq-border bg-white/70 backdrop-blur-xl border border-gray-200 rounded-2xl p-5 cursor-pointer"
+        >
+          <div class="flex justify-between items-start">
+            <h3 class="font-semibold text-base text-gray-800">
+              Do I need prior networking knowledge?
+            </h3>
+            <div class="icon-rotate text-purple-600 text-xl">+</div>
+          </div>
+          <div class="faq-content text-gray-600 text-sm">
+            Basic networking knowledge like CCNA-level concepts is recommended
+            to fully understand security topics.
+          </div>
+        </div>
+
+        <!-- 6 -->
+        <div
+          class="faq-card faq-border bg-white/70 backdrop-blur-xl border border-gray-200 rounded-2xl p-5 cursor-pointer"
+        >
+          <div class="flex justify-between items-start">
+            <h3 class="font-semibold text-base text-gray-800">
+              How long is the course?
+            </h3>
+            <div class="icon-rotate text-purple-600 text-xl">+</div>
+          </div>
+          <div class="faq-content text-gray-600 text-sm">
+            The course duration is typically 3-6 months depending on your pace
+            and learning schedule.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 lg:py-12"
+      >
+        <div
+          class="flex flex-col items-center justify-center text-center gap-4 sm:gap-5"
+        >
+          <!-- Logo -->
+          <img
+            src="Logo.png"
+            alt="Network Kings Logo"
+            class="h-8 sm:h-10 lg:h-12 object-contain opacity-90 hover:opacity-100 transition duration-300"
+          />
+
+          <!-- Copyright -->
+          <p
+            class="text-gray-500 text-xs sm:text-sm lg:text-base tracking-wide"
+          >
+            © 2026
+            <span class="text-gray-500 font-medium">All rights reserved</span>
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      /* ================= MOBILE MENU FIX ================= */
+      const menuBtn = document.getElementById("menuBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuIcon = document.getElementById("menuIcon");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+        menuIcon.textContent = mobileMenu.classList.contains("hidden")
+          ? "☰"
+          : "✕";
+      });
+
+      /* ================= VIDEO SCROLL FIX ================= */
+      const video = document.getElementById("videoBox");
+      const section = document.getElementById("video-section");
+
+      window.addEventListener("scroll", () => {
+        const rect = section.getBoundingClientRect();
+        const windowHeight = window.innerHeight;
+
+        // Only animate when section visible
+        if (rect.top < windowHeight && rect.bottom > 0) {
+          let progress =
+            (windowHeight - rect.top) / (windowHeight + rect.height);
+          progress = Math.max(0, Math.min(progress, 1));
+
+          // Smooth scaling between 0.7 → 1.2
+          const scale = 0.7 + progress * 0.5;
+          video.style.transform = `scale(${scale})`;
+        } else {
+          // Reset when out of view
+          video.style.transform = "scale(0.7)";
+        }
+      });
+
+      /* ================= COUNTER FIX ================= */
+      const counters = document.querySelectorAll(".counter");
+      let started = false;
+
+      function runCounters() {
+        counters.forEach((counter) => {
+          const target = +counter.getAttribute("data-target");
+          let count = 0;
+
+          const increment = target / 80;
+
+          const update = () => {
+            count += increment;
+            if (count < target) {
+              counter.innerText = Math.floor(count);
+              requestAnimationFrame(update);
+            } else {
+              counter.innerText = target.toLocaleString();
+            }
+          };
+
+          update();
+        });
+      }
+
+      window.addEventListener("scroll", () => {
+        const triggerPoint =
+          section.getBoundingClientRect().top < window.innerHeight - 100;
+
+        if (triggerPoint && !started) {
+          runCounters();
+          started = true;
+        }
+      });
+
+      /* ================= ROADMAP PROGRESS FIX ================= */
+      const steps = document.querySelectorAll(".step");
+      const progress = document.getElementById("progress");
+
+      window.addEventListener("scroll", () => {
+        let total = steps.length;
+        let visible = 0;
+
+        steps.forEach((step, i) => {
+          const rect = step.getBoundingClientRect();
+
+          if (rect.top < window.innerHeight * 0.75) {
+            step.classList.add("show");
+            step.querySelector(".card").classList.add("active");
+            visible = i + 1;
+          }
+        });
+
+        let percent = (visible / total) * 100;
+        progress.style.height = percent + "%";
+      });
+
+      /* ================= AOS INIT FIX ================= */
+      AOS.init({
+        duration: 1000,
+        once: true,
+        easing: "ease-out-cubic",
+      });
+
+      const cards = document.querySelectorAll(".faq-card");
+
+      cards.forEach((card) => {
+        card.addEventListener("click", () => {
+          cards.forEach((c) => {
+            if (c !== card) c.classList.remove("active");
+          });
+
+          card.classList.toggle("active");
+        });
+      });
+    </script>
+  </body>
+</html>
